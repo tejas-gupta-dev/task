@@ -1,0 +1,114 @@
+
+.navbar-wrapper {
+  position: sticky;
+  top: 16px;
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+
+.navbar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+
+  padding: 14px 26px;
+
+  background: #ffffff;
+  border-radius: 999px;
+
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+}
+
+.navbar a,
+.navbar button {
+  position: relative;
+  color: #374151;
+  background: transparent;
+  border: none;
+
+  padding: 8px 10px;
+  border-radius: 8px;
+
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+
+  cursor: pointer;
+  transition: color 0.25s ease;
+}
+
+
+.navbar a::after,
+.navbar button::after {
+  content: "";
+  position: absolute;
+
+  left: 50%;
+  bottom: -14px;
+
+  width: 34px;
+  height: 18px;
+
+  background: #2563eb; 
+
+  border-radius: 0 0 999px 999px;
+
+  transform: translateX(-50%) scaleY(0);
+  transform-origin: top;
+
+  transition: transform 0.25s ease;
+}
+
+
+.navbar a:hover,
+.navbar button:hover {
+  color: #2563eb;
+}
+
+.navbar a:hover::after,
+.navbar button:hover::after {
+  transform: translateX(-50%) scaleY(1);
+}
+
+
+.navbar a.active {
+  color: #2563eb;
+}
+
+.navbar a.active::after {
+  transform: translateX(-50%) scaleY(1);
+}
+
+
+@media (max-width: 640px) {
+  .navbar {
+    gap: 12px;
+    padding: 10px 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .navbar a,
+  .navbar button {
+    font-size: 13px;
+    padding: 6px 8px;
+  }
+
+  .navbar a::after,
+  .navbar button::after {
+    width: 26px;
+    height: 14px;
+    bottom: -10px;
+  }
+}
+
+@media (max-width: 640px) {
+  .navbar {
+    gap: 20px;
+    padding: 12px 20px;
+  }
+}
